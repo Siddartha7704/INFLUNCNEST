@@ -1,0 +1,38 @@
+from django.urls import path
+from .views import (
+    AdminCreatorKYCView,
+    AdminDisputeResolveView,
+    AdminOverviewView,
+    CampaignApplyView,
+    CampaignInviteView,
+    CampaignListCreateView,
+    CollaborationDisputeView,
+    CollaborationInvoiceView,
+    CollaborationListView,
+    CollaborationRespondView,
+    CreatorDiscoveryView,
+    MilestoneReviewView,
+    MilestoneSubmitView,
+    WalletDepositView,
+    WalletView,
+    WalletWithdrawView,
+)
+
+urlpatterns = [
+    path('wallet/', WalletView.as_view(), name='wallet-detail'),
+    path('wallet/deposit/', WalletDepositView.as_view(), name='wallet-deposit'),
+    path('wallet/withdraw/', WalletWithdrawView.as_view(), name='wallet-withdraw'),
+    path('creators/', CreatorDiscoveryView.as_view(), name='creator-discovery'),
+    path('campaigns/', CampaignListCreateView.as_view(), name='campaign-list-create'),
+    path('campaigns/<int:pk>/invite/', CampaignInviteView.as_view(), name='campaign-invite'),
+    path('campaigns/<int:pk>/apply/', CampaignApplyView.as_view(), name='campaign-apply'),
+    path('collaborations/', CollaborationListView.as_view(), name='collaboration-list'),
+    path('collaborations/<int:pk>/respond/', CollaborationRespondView.as_view(), name='collaboration-respond'),
+    path('collaborations/<int:pk>/dispute/', CollaborationDisputeView.as_view(), name='collaboration-dispute'),
+    path('collaborations/<int:pk>/invoice/', CollaborationInvoiceView.as_view(), name='collaboration-invoice'),
+    path('milestones/<int:pk>/submit/', MilestoneSubmitView.as_view(), name='milestone-submit'),
+    path('milestones/<int:pk>/review/', MilestoneReviewView.as_view(), name='milestone-review'),
+    path('admin/overview/', AdminOverviewView.as_view(), name='admin-overview'),
+    path('admin/creators/<int:pk>/kyc/', AdminCreatorKYCView.as_view(), name='admin-creator-kyc'),
+    path('admin/disputes/<int:pk>/resolve/', AdminDisputeResolveView.as_view(), name='admin-dispute-resolve'),
+]
