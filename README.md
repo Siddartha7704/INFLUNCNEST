@@ -45,7 +45,15 @@ INFLUNCNEST/
 
 ---
 
-## Setup & Running Locally
+## Quick Start & Stop (Windows 1-Click)
+
+Double-click or run from the project root (`INFLUNCNEST/`):
+- **Start everything (Backend + Frontend + Browser):** `start.bat`
+- **Stop both servers cleanly:** `stop.bat`
+
+---
+
+## Manual Setup & Running Locally
 
 ### Backend (Django + MySQL)
 ```powershell
